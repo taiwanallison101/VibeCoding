@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding 創意孵化器 - 零基礎打造你的 AI 應用</title>
+    <!-- 引入 Tailwind CSS，讓我們能用直觀的英文單字直接調整漂亮的外觀 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Font Awesome 圖示庫，讓網頁看起來更專業 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- ========================================== -->
+    <!-- 1. HERO SECTION (主視覺區) -->
+    <!-- ========================================== -->
+    <section class="py-20 bg-gradient-to-b from-white to-blue-50/30">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- 左側文字與引導區 (佔 7 格) -->
+            <div class="lg:col-span-7">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 mb-6">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> 零基礎 AI 輔助開發革命
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 mb-6 leading-tight">
+                    用 Vibe Coding<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">把創意直接變成現實</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-8 leading-relaxed">
+                    不需要死背複雜的程式語法，專注於你的產品想法與業務邏輯。由你掌控產品大方向（Vibe），AI 負責處理底層的所有程式碼。
+                </p>
+                <!-- 快捷按鈕，點擊直接滑動到下方的 AI 工具區 -->
+                <a href="#analyzer-section" class="inline-flex items-center gap-2 bg-blue-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-blue-500/20 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-500/30 transition-all transform hover:-translate-y-0.5">
+                    <span>立即體驗「Vibe 創意分析儀」</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+            </div>
+
+            <!-- 右側插圖預留區 (佔 5 格) -->
+            <div class="lg:col-span-5">
+                <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-8 text-white shadow-2xl shadow-blue-900/10 relative overflow-hidden group">
+                    <!-- 背景裝飾小圓圈 -->
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                    <div class="absolute -left-10 -top-10 w-32 h-32 bg-blue-400/20 rounded-full blur-xl"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-xl mb-6 backdrop-blur-sm">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">為什麼叫 Vibe Coding？</h3>
+                        <p class="text-blue-100/90 leading-relaxed text-sm mb-6">
+                            「Vibe」代表的是氛圍與感覺。當你有一個絕妙的點子時，不需要先花三個月學 Python、JavaScript。你只要描述你的氛圍與期待，AI 就會像一位完美的程式工程師，一瞬間幫你拼裝好成品。
+                        </p>
+                        <div class="flex items-center gap-3 text-xs bg-white/10 p-3 rounded-lg backdrop-blur-sm">
+                            <i class="fa-solid fa-circle-info text-blue-200"></i>
+                            <span>下方已為你串接好真實的 Gemini 2.5 AI 大腦！</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. AI ANALYZER SECTION (Vibe 創意分析儀 - 核心互動區) -->
+    <!-- ========================================== -->
+    <section id="analyzer-section" class="py-16 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-5xl mx-auto px-6">
+            
+            <!-- 區塊標題 -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">💡 Vibe 創意智慧分析儀</h2>
+                <p class="text-slate-600">
+                    在下方輸入你的產品想法，AI 教練會立刻幫你規劃好「開發工具搭配」、「資料庫設計欄位」與「實作步驟」，讓你心裡有譜！
+                </p>
+            </div>
+
+            <!-- 輸入控制面板卡片 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 md:p-8 mb-8">
+                <div class="mb-6">
+                    <label for="user-idea" class="block text-sm font-bold text-slate-700 mb-2">
+                        用一句白話文，說說你想做什麼樣的 App 或系統：
+                    </label>
+                    <textarea id="user-idea" rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none text-slate-700 transition" placeholder="例如：我想做一個二手書交換平台，大家可以上傳自己不要的書，並用積分跟別人交換..."></textarea>
+                </div>
+
+                <div class="flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex gap-2 text-xs text-slate-500">
+                        <span class="bg-slate-100 px-2 py-1 rounded">🔥 熱門範例：</span>
+                        <button onclick="fillExample('寵物保姆配對平台')" class="hover:text-blue-600 underline">寵物配對</button>
+                        <button onclick="fillExample('發票自動記帳與分析 App')" class="hover:text-blue-600 underline">AI記帳</button>
+                        <button onclick="fillExample('社區二手物品共享平台')" class="hover:text-blue-600 underline">物品共享</button>
+                    </div>
+                    
+                    <button id="submit-btn" onclick="startVibeAnalysis()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-md hover:from-blue-700 hover:to-indigo-700 transition-all">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>開始 Vibe 分析！</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 載入中動畫 (預設隱藏) -->
+            <div id="loading-spinner" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent mb-4"></div>
+                <p id="loading-text" class="text-slate-600 font-medium">正在連線至教練的 AI 大腦...</p>
+                <span class="text-xs text-slate-400 block mt-2">（初次連線可能需要 5-10 秒，請稍候喔！）</span>
+            </div>
+
+            <!-- 錯誤訊息提示框 (預設隱藏) -->
+            <div id="error-box" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-2xl p-6 mb-8">
+                <div class="flex gap-3">
+                    <i class="fa-solid fa-circle-exclamation text-xl text-red-600 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-bold mb-1" id="error-title">連線失敗了</h4>
+                        <p class="text-sm" id="error-desc">別慌！教練正在為你確認原因。請再點擊一次按鈕試試看。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分析結果呈現區 (預設隱藏) -->
+            <div id="result-container" class="hidden space-y-8">
+                
+                <!-- 結果標頭 -->
+                <div class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-2xl p-6 text-white shadow-md">
+                    <div class="flex items-center gap-3 mb-2">
+                        <i class="fa-solid fa-circle-check text-2xl"></i>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Analysis Complete</span>
+                    </div>
+                    <h3 class="text-2xl font-bold" id="app-name-display">專案名稱：載入中...</h3>
+                    <p class="text-emerald-100 text-sm mt-2 leading-relaxed" id="app-summary-display">專案概述...</p>
+                </div>
+
+                <!-- 區塊一：工具大聯盟推薦 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-cubes text-blue-600"></i>
+                        <span>🛠️ 教練推薦工具大聯盟組合</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- 前端推薦 -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">【前端門面】</span>
+                            <h4 class="font-bold text-slate-800 text-base mb-2" id="tool-frontend-title">Lovable 網頁生成器</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed" id="tool-frontend-desc">用最直觀、最白話的方式打造你的精美前端門面。</p>
+                        </div>
+
+                        <!-- 後端自動化推薦 -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="text-xs font-bold text-purple-600 uppercase tracking-wider block mb-1">【後端自動化與 AI】</span>
+                            <h4 class="font-bold text-slate-800 text-base mb-2" id="tool-backend-title">Google Colab</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed" id="tool-backend-desc">負責在背景跑自動化任務，最適合新手一鍵測試。</p>
+                        </div>
+
+                        <!-- 資料庫推薦 -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider block mb-1">【資料庫與會員】</span>
+                            <h4 class="font-bold text-slate-800 text-base mb-2" id="tool-database-title">Supabase 資料庫</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed" id="tool-database-desc">把資料妥妥地存起來，支援超簡單的點選式設定。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 區塊二：資料庫欄位規劃表 (表格呈現) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm overflow-hidden">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-table-list text-emerald-600"></i>
+                        <span>📊 Supabase 資料庫推薦欄位設計</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-6">如果你要把資料存在 Supabase 裡，教練建議你建立以下這張資料表：</p>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 bg-slate-50 text-xs font-bold text-slate-500 uppercase">
+                                    <th class="py-3 px-4">欄位英文名稱 (Column Name)</th>
+                                    <th class="py-3 px-4">資料類型 (Type)</th>
+                                    <th class="py-3 px-4">白話意思說明 (Description)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="database-table-body" class="text-sm text-slate-700 divide-y divide-slate-100">
+                                <!-- 動態插入表格內容 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 區塊三：保姆級實作步驟 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-route text-indigo-600"></i>
+                        <span>🗺️ 零基礎保姆級 Vibe 實作藍圖</span>
+                    </h3>
+                    
+                    <div class="space-y-6 relative before:absolute before:inset-0 before:left-4 before:w-0.5 before:bg-slate-100" id="steps-container">
+                        <!-- 動態插入步驟內容 -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. FEATURE SECTION (功能特點區) -->
+    <!-- ========================================== -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <!-- 區塊標頭文字 -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-950 mb-4">為什麼選擇這個架構？</h2>
+                <p class="text-slate-600">我們把複雜的程式碼拆解成豆腐塊，讓你像玩樂高積木一樣輕鬆拼接。</p>
+            </div>
+
+            <!-- 三欄式的格子版面 (Grid) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- 卡片 1 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center font-bold mb-6 text-lg">
+                        <i class="fa-solid fa-message"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">直觀白話</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        變數與邏輯命名皆為市場常見單字，教練絕對不使用看不懂的複雜縮寫和程式語法糖。
+                    </p>
+                </div>
+
+                <!-- 卡片 2 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center font-bold mb-6 text-lg">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">結構完整</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        不提供殘缺、省略的程式片段。任何教練修改過的代碼，均包含完整的前後文，直接複製即用。
+                    </p>
+                </div>
+
+                <!-- 卡片 3 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-bold mb-6 text-lg">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">一鍵執行</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        如果需要特定外部套件，代碼頂端會主動附帶安裝指令（如 `!pip`），降低新手報錯的挫折感。
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. CTA SECTION (行動呼籲區) -->
+    <!-- ========================================== -->
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-indigo-700 text-white text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent)]"></div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-6 leading-tight">準備好加入 Vibe Coding 的行列了嗎？</h2>
+            <p class="text-blue-100 text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+                不要讓傳統的硬核語法限制了你的好點子。現在就用最直觀、最白話的方式，跟著教練一起動手，用 AI 拼裝出你的第一個大作！
+            </p>
+            <a href="javascript:void(0)" onclick="focusInput()" class="inline-flex items-center gap-2 bg-white text-blue-600 font-extrabold px-8 py-4 rounded-xl shadow-lg hover:bg-slate-50 hover:scale-105 transition-all">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>在上方輸入框輸入你的點子</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC (純白話邏輯控制) -->
+    <!-- ========================================== -->
+    <script>
+        // 設定金鑰，這裡留空字串，環境會自動在執行時注入可用的 API Key！
+        const apiKey = "";
+
+        // 快捷範例填充
+        function fillExample(text) {
+            const textarea = document.getElementById('user-idea');
+            textarea.value = `我想做一個「${text}」，功能大約是：`;
+            textarea.focus();
+        }
+
+        // 當點擊底部的 CTA 時，自動把網頁滾動到最上面的輸入框，並聚焦
+        function focusInput() {
+            const textarea = document.getElementById('user-idea');
+            document.getElementById('analyzer-section').scrollIntoView({ behavior: 'smooth' });
+            textarea.focus();
+        }
+
+        // ==========================================
+        // 【核心函式】呼叫 Gemini 2.5 API 並處理失敗重試
+        // ==========================================
+        async function fetchGeminiWithRetry(userQuery, retries = 5, delay = 1000) {
+            // 構建我們教練的 System Prompt，要求 AI 必須以格式化 JSON 回覆
+            const systemPrompt = `你是一位專業的 Vibe Coding 教練。
+請根據使用者輸入的 App/專案想法，進行專業架構規劃，並「嚴格」回覆符合以下結構的 JSON 格式資料（絕對不能包含任何額外的 Markdown 標籤如 \`\`\`json，只要純 JSON 字串）：
+
+{
+  "appName": "專案名稱（有趣、好記）",
+  "summary": "一句話說明這個專案的核心價值與運作氛圍",
+  "tools": {
+    "frontend": "前端工具推薦（例如 Lovable）與一兩句推薦理由",
+    "backend": "後端與自動化工具（例如 Google Colab / Make / LINE Bot）與一兩句推薦理由",
+    "database": "資料庫推薦（例如 Supabase）與一兩句推薦理由"
+  },
+  "databaseSchema": [
+    {
+      "columnName": "欄位英文名稱（例如 pet_id、owner_name）",
+      "type": "欄位型態（例如 text、integer、timestamp）",
+      "desc": "這個欄位是用來存什麼的白話解釋（繁體中文）"
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "第一步的動作主題",
+      "action": "具體白話的執行內容與 Vibe Coding 引導"
+    }
+  ]
+}
+
+請用繁體中文（台灣）撰寫內容，字彙要非常口語、友善，像是一位親切的教練。`;
+
+            // 呼叫 API 終端點
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            for (let attempt = 1; attempt <= retries; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: userQuery }] }],
+                            systemInstruction: { parts: [{ text: systemPrompt }] },
+                            generationConfig: {
+                                responseMimeType: "application/json"
+                            }
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP 錯誤！狀態碼: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const textResponse = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    
+                    if (!textResponse) {
+                        throw new Error("API 沒有回傳有效的內容");
+                    }
+
+                    // 成功拿到資料，解析為 JSON
+                    return JSON.parse(textResponse);
+
+                } catch (error) {
+                    console.error(`第 ${attempt} 次嘗試失敗:`, error);
+                    
+                    // 如果到了最後一次嘗試依然失敗，拋出錯誤
+                    if (attempt === retries) {
+                        throw error;
+                    }
+                    
+                    // 指數退避延遲 (1s, 2s, 4s, 8s, 16s)
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2; 
+                }
+            }
+        }
+
+        // ==========================================
+        // 【按鈕點擊觸發】執行 Vibe 創意分析
+        // ==========================================
+        async function startVibeAnalysis() {
+            const userIdea = document.getElementById('user-idea').value.trim();
+            const submitBtn = document.getElementById('submit-btn');
+            const loadingSpinner = document.getElementById('loading-spinner');
+            const resultContainer = document.getElementById('result-container');
+            const errorBox = document.getElementById('error-box');
+
+            // 1. 防呆檢查
+            if (!userIdea) {
+                alert("請先輸入一些點子，教練才能幫你分析喔！");
+                return;
+            }
+
+            // 2. 切換 UI 狀態
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            loadingSpinner.classList.remove('hidden');
+            resultContainer.classList.add('hidden');
+            errorBox.classList.add('hidden');
+
+            // 輪播趣味提示語
+            const loadingTexts = [
+                "正在與教練大腦連線...",
+                "正在為你規劃資料庫欄位...",
+                "正在拼裝保姆級實作步驟...",
+                "即將完成，請稍候喔..."
+            ];
+            let textIndex = 0;
+            const textInterval = setInterval(() => {
+                textIndex = (textIndex + 1) % loadingTexts.length;
+                document.getElementById('loading-text').innerText = loadingTexts[textIndex];
+            }, 2000);
+
+            try {
+                // 3. 呼叫 API 
+                const data = await fetchGeminiWithRetry(userIdea);
+                
+                // 清除定時器
+                clearInterval(textInterval);
+
+                // 4. 渲染分析結果到網頁上
+                renderResults(data);
+
+                // 5. 顯示結果區
+                resultContainer.classList.remove('hidden');
+                
+                // 平滑滾動到結果頂端
+                resultContainer.scrollIntoView({ behavior: 'smooth' });
+
+            } catch (err) {
+                console.error("最終錯誤:", err);
+                clearInterval(textInterval);
+                
+                // 顯示錯誤盒
+                errorBox.classList.remove('hidden');
+                document.getElementById('error-title').innerText = "連線失敗";
+                document.getElementById('error-desc').innerText = `錯誤原因：${err.message || "未知網路問題"}。請檢查網路，或者過幾秒再按一次按鈕試試看喔！`;
+                
+                errorBox.scrollIntoView({ behavior: 'smooth' });
+            } finally {
+                // 恢復按鈕狀態，隱藏載入中動畫
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                loadingSpinner.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // 【UI 渲染】將 JSON 資料放入對應的 HTML 元件
+        // ==========================================
+        function renderResults(data) {
+            // 填充標頭與概述
+            document.getElementById('app-name-display').innerHTML = `<i class="fa-solid fa-rocket mr-2"></i>專案名稱：${data.appName || '未命名點子'}`;
+            document.getElementById('app-summary-display').innerText = data.summary || '';
+
+            // 填充推薦工具
+            document.getElementById('tool-frontend-title').innerText = "Lovable 網頁生成器";
+            document.getElementById('tool-frontend-desc').innerText = data.tools?.frontend || '推薦在 Lovable 上刻出精美的前端畫面。';
+            
+            document.getElementById('tool-backend-title').innerText = "Google Colab 伺服器";
+            document.getElementById('tool-backend-desc').innerText = data.tools?.backend || '推薦使用 Colab 進行輕量自動化指令操作。';
+            
+            document.getElementById('tool-database-title').innerText = "Supabase 雲端資料庫";
+            document.getElementById('tool-database-desc').innerText = data.tools?.database || '推薦用 Supabase 儲存使用者、圖片或訂單資料。';
+
+            // 填充資料庫 Table
+            const tableBody = document.getElementById('database-table-body');
+            tableBody.innerHTML = ''; // 清空舊的
+            
+            if (data.databaseSchema && Array.isArray(data.databaseSchema)) {
+                data.databaseSchema.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.className = "hover:bg-slate-50 transition-colors";
+                    row.innerHTML = `
+                        <td class="py-3 px-4 font-mono text-xs text-blue-600 font-bold">${escapeHtml(item.columnName)}</td>
+                        <td class="py-3 px-4 font-mono text-xs text-slate-500">${escapeHtml(item.type)}</td>
+                        <td class="py-3 px-4 text-xs font-medium text-slate-700">${escapeHtml(item.desc)}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            } else {
+                tableBody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-xs text-slate-400">目前此點子不需要複雜的資料庫，單純存在前端即可！</td></tr>`;
+            }
+
+            // 填充保姆級步驟
+            const stepsContainer = document.getElementById('steps-container');
+            stepsContainer.innerHTML = ''; // 清空舊的
+            
+            if (data.steps && Array.isArray(data.steps)) {
+                data.steps.forEach(step => {
+                    const stepEl = document.createElement('div');
+                    stepEl.className = "relative pl-8 md:pl-10";
+                    stepEl.innerHTML = `
+                        <!-- 步驟圈圈標記 -->
+                        <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-black z-10 border border-blue-200">
+                            ${step.stepNumber}
+                        </span>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base mb-1">${escapeHtml(step.title)}</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(step.action)}</p>
+                        </div>
+                    `;
+                    stepsContainer.appendChild(stepEl);
+                });
+            } else {
+                stepsContainer.innerHTML = `<p class="text-xs text-slate-400">教練正在思考最簡單的實作法，請稍候...</p>`;
+            }
+        }
+
+        // 安全 HTML 轉義字串函式，避免 AI 回傳惡意腳本
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
