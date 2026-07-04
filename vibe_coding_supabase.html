@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding - 串接 Supabase 表單網頁</title>
+    <!-- 引入美化網頁的 Tailwind CSS 工具箱 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 Supabase 官方提供給網頁用的連接器 (SDK) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script>
+        // 我們宣告兩個全域變數，用來存放連線物件
+        let supabase = null;
+
+        // 當網頁載入完成後，自動讀取畫面上的欄位來初始化 Supabase
+        function initSupabase() {
+            const urlInput = document.getElementById('supabase-url-config').value.trim();
+            const keyInput = document.getElementById('supabase-key-config').value.trim();
+            const connectionBadge = document.getElementById('connection-badge');
+
+            // 檢查使用者有沒有填寫設定
+            if (!urlInput || !keyInput || urlInput.includes("你的專案代碼") || keyInput.includes("你的後台anon")) {
+                connectionBadge.innerText = "🔌 尚未設定或使用預設值：請在下方「開發者設定」輸入真實金鑰";
+                connectionBadge.className = "p-3 rounded-lg text-sm text-amber-700 bg-amber-50 border border-amber-200 text-center font-medium";
+                supabase = null;
+                return;
+            }
+
+            try {
+                // 初始化 Supabase 連線物件
+                supabase = supabase.createClient(urlInput, keyInput);
+                connectionBadge.innerText = "✅ Supabase 連線物件已就緒！可以開始測試送出囉！";
+                connectionBadge.className = "p-3 rounded-lg text-sm text-green-700 bg-green-50 border border-green-200 text-center font-medium";
+            } catch (error) {
+                connectionBadge.innerText = "❌ 初始化失敗，請檢查網址格式是否正確。";
+                connectionBadge.className = "p-3 rounded-lg text-sm text-red-700 bg-red-50 border border-red-200 text-center font-medium";
+                supabase = null;
+            }
+        }
+
+        // 手動套用設定的按鈕功能
+        function handleApplyConfig() {
+            initSupabase();
+            const statusMessage = document.getElementById('submit-status');
+            statusMessage.innerText = "💡 設定已更新！請在下方表單填寫資料並按下送出，測試連線。";
+            statusMessage.className = "mt-4 p-3 rounded-lg text-center text-sm text-blue-700 bg-blue-50 border border-blue-100 font-medium block";
+        }
+
+        // 當使用者點擊「送出表單」按鈕時，會執行的功能
+        async function handleSubmitForm(event) {
+            // 阻止網頁預設的重新整理行為，保持在同一個畫面
+            event.preventDefault();
+
+            const statusMessage = document.getElementById('submit-status');
+            statusMessage.className = "mt-4 p-3 rounded-lg text-center text-sm font-medium block";
+
+            // 確保有先初始化連線物件
+            if (!supabase) {
+                statusMessage.innerText = "⚠️ 傳送失敗：請先在下方「🛠️ 開發者金鑰設定」面板輸入正確的 Supabase 資訊並點擊套用！";
+                statusMessage.className += " text-red-700 bg-red-50 border border-red-100";
+                return;
+            }
+
+            // 抓取網頁上三個輸入框裡面，使用者打的字
+            const nameInput = document.getElementById('customer-name').value.trim();
+            const emailInput = document.getElementById('customer-email').value.trim();
+            const messageInput = document.getElementById('customer-message').value.trim();
+
+            // 簡單的防呆
+            if (!nameInput || !emailInput) {
+                statusMessage.innerText = "❌ 請填寫您的姓名與電子信箱喔！";
+                statusMessage.className += " text-red-700 bg-red-50 border border-red-100";
+                return;
+            }
+
+            // 顯示正在傳送的提示
+            statusMessage.innerText = "⚡ 正在連線到您的 Supabase 雲端資料庫並傳送中...";
+            statusMessage.className = "mt-4 p-3 rounded-lg text-center text-sm text-blue-700 bg-blue-50 border border-blue-100 font-medium block";
+
+            try {
+                // 將資料插入到 'contact_submissions' 資料表中
+                const { data, error } = await supabase
+                    .from('contact_submissions')
+                    .insert([
+                        { 
+                            user_name: nameInput, 
+                            user_email: emailInput, 
+                            message: messageInput,
+                            status: 'new' // 預設狀態為新進資料
+                        }
+                    ]);
+
+                // 如果資料庫回傳錯誤
+                if (error) {
+                    console.error("資料庫詳細報錯原因:", error);
+                    // 將錯誤訊息用白話文翻譯
+                    let userFriendlyError = error.message;
+                    if (error.message.includes("violates row-level security")) {
+                        userFriendlyError = "安全權限不足 (RLS)。請確認你是否有照教練的步驟三，在後台開啟 INSERT 寫入權限政策喔！";
+                    } else if (error.status === 404) {
+                        userFriendlyError = "找不到資料表。請確認你在 Supabase 後台建立的 Table 名稱是否完全等於 'contact_submissions'。";
+                    }
+                    
+                    statusMessage.innerText = "❌ 傳送失敗了！原因：" + userFriendlyError;
+                    statusMessage.className = "mt-4 p-3 rounded-lg text-center text-sm text-red-700 bg-red-50 border border-red-100 font-medium block";
+                } else {
+                    // 成功送出
+                    statusMessage.innerText = "🎉 恭喜你！資料已成功寫入 Supabase 資料庫！快去後台 Table Editor 重新整理看看吧！";
+                    statusMessage.className = "mt-4 p-3 rounded-lg text-center text-sm text-green-700 bg-green-50 border border-green-100 font-medium block";
+                    
+                    // 清空輸入框
+                    document.getElementById('contact-form').reset();
+                }
+
+            } catch (catchError) {
+                console.error("網路或語法錯誤:", catchError);
+                statusMessage.innerText = "❌ 發生連線錯誤：請確認你的 Supabase 網址是否複製正確（開頭必須是 https://）。";
+                statusMessage.className = "mt-4 p-3 rounded-lg text-center text-sm text-red-700 bg-red-50 border border-red-100 font-medium block";
+            }
+        }
+
+        // 網頁一打開，先嘗試執行一次初始化
+        window.onload = function() {
+            initSupabase();
+        };
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen justify-center items-center py-12 px-4">
+
+    <!-- 主容器 -->
+    <div class="w-full max-w-xl space-y-6">
+        
+        <!-- 頂部標題區 -->
+        <div class="text-center">
+            <span class="px-3 py-1 text-xs font-semibold text-blue-700 bg-blue-100 rounded-full uppercase tracking-wider">Vibe Coding 實戰課</span>
+            <h1 class="text-3xl font-black text-slate-900 mt-2">Supabase 預約表單</h1>
+            <p class="text-slate-500 mt-1 text-sm">無痛串接雲端資料庫，讓你的網頁立刻擁有後端資料存取能力！</p>
+        </div>
+
+        <!-- 狀態提示框 (預設隱藏，有狀態時顯示) -->
+        <div id="submit-status" class="hidden"></div>
+
+        <!-- 表單卡片 -->
+        <section class="bg-white p-8 rounded-2xl shadow-md border border-slate-100">
+            <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                <span>📝</span> 預約體驗諮詢
+            </h2>
+
+            <form id="contact-form" onsubmit="handleSubmitForm(event)" class="space-y-5">
+                <!-- 姓名輸入框 -->
+                <div>
+                    <label for="customer-name" class="block text-sm font-semibold text-slate-700 mb-1">您的姓名 <span class="text-red-500">*</span></label>
+                    <input type="text" id="customer-name" required placeholder="例如：王小明" 
+                           class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition placeholder-slate-400 text-sm">
+                </div>
+
+                <!-- 信箱輸入框 -->
+                <div>
+                    <label for="customer-email" class="block text-sm font-semibold text-slate-700 mb-1">電子信箱 <span class="text-red-500">*</span></label>
+                    <input type="email" id="customer-email" required placeholder="example@gmail.com" 
+                           class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition placeholder-slate-400 text-sm">
+                </div>
+
+                <!-- 訊息輸入框 -->
+                <div>
+                    <label for="customer-message" class="block text-sm font-semibold text-slate-700 mb-1">您的專案點子描述</label>
+                    <textarea id="customer-message" rows="4" placeholder="大膽寫下你想做什麼樣的 AI 或是自動化網頁，讓教練幫你看看！" 
+                              class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition placeholder-slate-400 text-sm"></textarea>
+                </div>
+
+                <!-- 送出按鈕 -->
+                <button type="submit" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-100 hover:shadow-xl active:scale-[0.99] transition flex items-center justify-center gap-2">
+                    <span>🚀</span> 安全送出到資料庫
+                </button>
+            </form>
+        </section>
+
+        <!-- 🛠️ 開發者金鑰設定面板 (Vibe 體驗核心：直接在畫面上改，不用先改程式碼) -->
+        <section class="bg-slate-900 text-slate-100 p-6 rounded-2xl shadow-lg border border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-bold tracking-wider text-slate-400 uppercase flex items-center gap-2">
+                    <span>🛠️</span> 開發者金鑰設定面板
+                </h3>
+                <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-400">極速測試用</span>
+            </div>
+
+            <!-- 即時連線狀態標章 -->
+            <div id="connection-badge" class="p-3 rounded-lg text-sm text-amber-700 bg-amber-50 border border-amber-200 text-center font-medium mb-4">
+                🔌 載入中...
+            </div>
+
+            <div class="space-y-4 text-xs">
+                <div>
+                    <label class="block text-slate-400 font-medium mb-1">SUPABASE_URL (專案網址)</label>
+                    <input type="text" id="supabase-url-config" value="https://你的專案代碼.supabase.co" 
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 outline-none focus:border-blue-500 font-mono">
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 font-medium mb-1">SUPABASE_ANON_KEY (匿名公開金鑰)</label>
+                    <input type="password" id="supabase-key-config" value="你的後台anon_public金鑰" 
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 outline-none focus:border-blue-500 font-mono">
+                </div>
+
+                <button onclick="handleApplyConfig()" 
+                        class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-lg active:scale-[0.98] transition">
+                    💾 套用並測試連線
+                </button>
+
+                <p class="text-[10px] text-slate-500 text-center leading-relaxed mt-2">
+                    💡 提示：在這邊貼上金鑰套用成功後，就可以直接在上面表單填寫資料測試了！<br>
+                    測試成功後，你可以把這兩個值直接寫進程式碼的變數中，就可以永久固定住囉。
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
